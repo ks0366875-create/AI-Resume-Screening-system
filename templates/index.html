@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Screening System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <h1>AI Resume Screening System</h1>
+            <p>Upload multiple resumes, describe the job, and let the system rank the best candidates automatically.</p>
+        </header>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flash-messages">
+                    {% for message in messages %}
+                        <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        <form action="/" method="post" enctype="multipart/form-data" class="upload-form">
+            <label for="job_description">Job Description</label>
+            <textarea id="job_description" name="job_description" rows="6" placeholder="Paste the job description here..." required></textarea>
+
+            <label for="resumes">Upload Resumes</label>
+            <input id="resumes" type="file" name="resumes" accept=".pdf,.docx,.txt" multiple required>
+
+            <button type="submit">Analyze Resumes</button>
+        </form>
+
+        {% if recent_candidates %}
+        <section class="history-card">
+            <h2>Recent Activity</h2>
+            <ul>
+                {% for candidate in recent_candidates %}
+                    <li><strong>{{ candidate.filename }}</strong> — {{ candidate.score }}% match</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+    </div>
+</body>
+</html>

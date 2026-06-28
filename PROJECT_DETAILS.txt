@@ -1,0 +1,69 @@
+AI Resume Screening System
+==========================
+
+Project Overview
+----------------
+This project is a Flask-based web application that allows HR users to upload multiple resume files and a job description, then rank the resumes based on how well they match the job requirements.
+
+Features
+--------
+- Upload multiple resumes in PDF, DOCX, or TXT format
+- Upload a job description
+- Extract text from uploaded resumes
+- Clean and preprocess resume text
+- Compare resumes with the job description
+- Calculate match scores using TF-IDF and cosine similarity
+- Rank candidates from highest to lowest match score
+- Store screening results in an SQLite database
+- Download shortlisted candidates as a CSV file
+
+Project Structure
+-----------------
+- app.py: Main Flask application and routes
+- templates/: HTML files for the user interface
+- static/: CSS and JavaScript files
+- utils/parser.py: Resume text extraction logic
+- utils/preprocess.py: Text cleaning and keyword extraction
+- utils/similarity.py: Resume-to-job matching using TF-IDF and cosine similarity
+- database/resume.db: SQLite database file
+- uploads/: Uploaded resume files
+- resumes/: Processed text files
+
+How It Works
+------------
+1. The HR user uploads one or more resumes and enters a job description.
+2. The application extracts text from each resume.
+3. The text is cleaned and normalized.
+4. The cleaned text is compared with the job description.
+5. A similarity score is calculated for each resume.
+6. The resumes are ranked and shown in the results page.
+7. Results are saved in the database and can be downloaded as CSV.
+
+Technology Stack
+----------------
+- Python
+- Flask
+- SQLite
+- HTML, CSS, JavaScript
+- pdfplumber
+- python-docx
+- scikit-learn
+- pandas
+- numpy
+- nltk
+- spacy
+
+How to Run
+----------
+1. Activate the virtual environment:
+   .\venv\Scripts\Activate.ps1
+2. Run the Flask app:
+   python app.py
+3. Open the browser at:
+   http://127.0.0.1:5000/
+
+Notes
+-----
+- The current version is a beginner-friendly implementation of an AI resume screening system.
+- It focuses on a working end-to-end workflow rather than advanced deep-learning models.
+- Future improvements can include better NLP, named entity recognition, and a more polished UI.

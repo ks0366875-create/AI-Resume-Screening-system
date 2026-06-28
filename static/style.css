@@ -1,0 +1,106 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #eef4ff, #f8fbff);
+    color: #23374d;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 860px;
+    margin: 40px auto;
+    background: white;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.hero h1 {
+    color: #1d4ed8;
+    margin-bottom: 8px;
+}
+
+.hero p {
+    color: #576374;
+    line-height: 1.6;
+}
+
+.upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+textarea,
+input[type="file"] {
+    border: 1px solid #dce7f5;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+button,
+.button-link {
+    display: inline-block;
+    padding: 10px 16px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover,
+.button-link:hover {
+    background: #1d4ed8;
+}
+
+.button-link.secondary {
+    background: #64748b;
+}
+
+.flash-messages {
+    color: #b91c1c;
+    background: #fef2f2;
+    border-radius: 8px;
+    padding: 10px 14px;
+}
+
+.history-card,
+.result-card {
+    margin-top: 22px;
+    padding: 16px;
+    background: #f8fbff;
+    border-left: 5px solid #60a5fa;
+    border-radius: 10px;
+}
+
+.candidate-list {
+    padding-left: 20px;
+}
+
+.candidate-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.score-pill {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+.summary {
+    color: #475569;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}

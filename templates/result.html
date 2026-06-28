@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screening Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <h1>Screening Results</h1>
+            <p>Processed {{ uploaded_count }} resumes against the uploaded job description.</p>
+        </header>
+
+        <div class="actions">
+            <a class="button-link" href="{{ url_for('download') }}">Download CSV</a>
+            <a class="button-link secondary" href="{{ url_for('index') }}">Upload Again</a>
+        </div>
+
+        <section class="result-card">
+            <h2>Job Description</h2>
+            <p>{{ job_description }}</p>
+        </section>
+
+        <section class="result-card">
+            <h2>Ranked Candidates</h2>
+            <ol class="candidate-list">
+                {% for candidate in candidates %}
+                <li>
+                    <div class="candidate-row">
+                        <strong>{{ candidate.filename }}</strong>
+                        <span class="score-pill">{{ candidate.score }}%</span>
+                    </div>
+                    <p><strong>Matched skills:</strong> {{ candidate.matched_keywords or 'No strong skills inferred' }}</p>
+                    <p><strong>Explanation:</strong> {{ candidate.explanation }}</p>
+                    <p class="summary">{{ candidate.summary }}</p>
+                </li>
+                {% endfor %}
+            </ol>
+        </section>
+    </div>
+</body>
+</html>

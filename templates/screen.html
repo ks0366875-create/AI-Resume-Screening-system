@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Screening API Screen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <h1>AI Resume Screening</h1>
+            <p>Use the API-powered screen to submit resumes and job descriptions for semantic ranking.</p>
+        </header>
+
+        <section class="upload-card">
+            <form id="screen-form" enctype="multipart/form-data" class="upload-form">
+                <label for="job_description">Job Description</label>
+                <textarea id="job_description" name="job_description" rows="6" placeholder="Paste the job description here..." required></textarea>
+
+                <label for="resumes">Upload Resumes</label>
+                <input id="resumes" type="file" name="resumes" accept=".pdf,.docx,.txt" multiple>
+
+                <button type="submit">Analyze Resumes via API</button>
+            </form>
+        </section>
+
+        <section id="api-response" class="result-card" hidden>
+            <h2>API Screening Results</h2>
+            <div id="api-response-content"></div>
+            <button id="api-response-close" class="button-link secondary">Hide results</button>
+        </section>
+
+        {% if recent_candidates %}
+        <section class="history-card">
+            <h2>Recent Activity</h2>
+            <ul>
+                {% for candidate in recent_candidates %}
+                    <li><strong>{{ candidate.filename }}</strong> — {{ candidate.score }}% match</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
